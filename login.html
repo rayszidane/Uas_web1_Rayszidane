@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Perpustakaan UNPAM</title>
+</head>
+
+<style>
+* {
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+}
+
+body {
+    margin: 0;
+    height: 100vh;
+}
+
+/* Background */
+.background {
+    position: fixed;
+    inset: 0;
+    background: 
+        linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)),
+        url('https://unpam.ac.id/_nuxt/kampus2.B0WqicWG.jpg')
+        center / cover no-repeat;
+    z-index: -1;
+}
+
+/* Center wrapper */
+.login-wrapper {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.login-card {
+    background: #ffffff;
+    width: 380px;
+    padding: 35px 30px;
+    border-radius: 14px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.3);
+}
+
+/* Logo */
+.logo-circle {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: 4px solid #fbc02d;
+    margin: 0 auto 15px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background  : #fffde7;
+}
+
+.logo-circle img {
+    width: 45px;
+}
+
+/* Title */
+.login-card h2 {
+    margin-bottom: 5px;
+    letter-spacing: 1px;
+    color: #333;
+}
+
+.login-card p {
+    font-size: 14px;
+    color: #777;
+    margin-bottom: 25px;
+}
+
+/* Inputs */
+.input-group {
+    text-align: left;
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    font-size: 14px;
+    margin-bottom: 6px;
+    display: block;
+    font-weight: 600;
+}
+
+.input-group input {
+    width: 100%;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px solid #ddd;
+    outline: none;
+}
+
+.input-group input:focus {
+    border-color: #fbc02d;
+}
+
+/* Button */
+button {
+    width: 100%;
+    padding: 12px;
+    background: linear-gradient(to right, #f9a825, #fbc02d);
+    border: none;
+    border-radius: 8px;
+    color: #333;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:hover {
+    background: linear-gradient(to right, #fbc02d, #ffe082);
+}
+
+/* Message */
+.message {
+    margin-top: 18px;
+    padding: 12px;
+    border-radius: 6px;
+    font-size: 14px;
+    display: none;
+}
+
+.message.error {
+    display: block;
+    background: #f8d7da;
+    color: #721c24;
+}
+
+.message.success {
+    display: block;
+    background: #d4edda;
+    color: #155724;
+}
+</style>
+
+<body>
+
+<div class="background"></div>
+
+<div class="login-wrapper">
+    <div class="login-card">
+        <div class="logo-circle">
+            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkXd9GT78Uyh1CM39TIn2ii8D64fn0FW65gw&s" alt="Logo UNPAM">
+        </div>
+
+        <h2>LOGIN</h2>
+        <p>Perpustakaan UNPAM</p>
+
+        <form id="loginForm">
+            <div class="input-group">
+                <label>Username</label>
+                <input type="text" id="username" placeholder="Masukkan username">
+            </div>
+
+            <div class="input-group">
+                <label>Password</label>
+                <input type="password" id="password" placeholder="Masukkan password">
+            </div>
+
+            <button type="submit">Masuk</button>
+        </form>
+
+        <div id="pesanLogin" class="message"></div>
+    </div>
+</div>
+
+<script>
+document.getElementById('loginForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const username = document.getElementById('username').value.trim();
+    const password = document.getElementById('password').value.trim();
+    const pesanLogin = document.getElementById('pesanLogin');
+
+    if (username === '' || password === '') {
+        pesanLogin.textContent = 'Username dan password tidak boleh kosong!';
+        pesanLogin.className = 'message error';
+    } 
+    else if (username === 'Admin1' && password === 'Admin1') {
+        pesanLogin.textContent = 'Login berhasil! Mengalihkan ke dashboard...';
+        pesanLogin.className = 'message success';
+
+        localStorage.setItem('isLoggedIn', 'true');
+
+        setTimeout(() => {
+            window.location.href = 'beranda.html';
+        }, 1500);
+    } 
+    else {
+        pesanLogin.textContent = 'Username atau password salah!';
+        pesanLogin.className = 'message error';
+    }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard - Perpustakaan UNPAM</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Segoe UI", Arial, sans-serif;
+      }
+
+      body {
+        background: #fff8e1;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* NAVBAR */
+      .navbar {
+        background: linear-gradient(to right, #f9a825, #fbc02d);
+        padding: 15px 30px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .navbar-logo {
+        display: flex;
+        align-items: center;
+        gap: 10px; /* jarak logo dan teks */
+      }
+
+      .navbar-logo img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%; /* membuat logo bulat */
+        object-fit: cover; /* gambar tidak gepeng */
+        background: #fff; /* opsional, biar rapi */
+      }
+
+      .navbar-title {
+        font-weight: bold;
+        color: #4e342e; /* coklat gelap, cocok dengan tema kuning */
+        font-size: 20px;
+      }
+
+      .navbar-menu {
+        list-style: none;
+        display: flex;
+        gap: 15px;
+      }
+
+      .navbar-menu li a {
+        text-decoration: none;
+        color: #333;
+        padding: 10px 15px;
+        border-radius: 8px;
+        font-weight: 500;
+      }
+
+      .navbar-menu li a:hover,
+      .navbar-menu li.active a {
+        background: #fff3cd;
+      }
+
+      /* MAIN CONTENT */
+      .main-content {
+        padding: 30px;
+        flex: 1;
+      }
+
+      /* HEADER */
+      .dashboard-header {
+        background: linear-gradient(to right, #fbc02d, #fff176);
+        color: #333;
+        padding: 22px;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      /* WELCOME BOX */
+      .welcome-box {
+        background: #ffffff;
+        padding: 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 15px rgba(0, 0, 0, 0.1);
+      }
+
+      .welcome-box h2 {
+        margin-bottom: 20px;
+        color: #333;
+      }
+
+      .welcome-box h3 {
+        margin-top: 20px;
+        margin-bottom: 10px;
+        color: #444;
+      }
+
+      .welcome-box ol,
+      .welcome-box ul {
+        padding-left: 20px;
+      }
+
+      .welcome-box ol li,
+      .welcome-box ul li {
+        margin-bottom: 8px;
+        color: #555;
+        line-height: 1.6;
+      }
+
+      .footer {
+        background: linear-gradient(to right, #f9a825, #fbc02d);
+        text-align: center;
+        padding: 15px 10px;
+        color: #4e342e;
+        font-weight: 500;
+        font-size: 14px;
+      }
+
+      /* RESPONSIVE */
+      @media (max-width: 768px) {
+        .navbar {
+          flex-direction: column;
+          align-items: flex-start;
+        }
+
+        .navbar-menu {
+          flex-wrap: wrap;
+          margin-top: 10px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- NAVBAR -->
+    <header>
+      <nav class="navbar">
+        <div class="navbar-logo">
+          <img
+            src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkXd9GT78Uyh1CM39TIn2ii8D64fn0FW65gw&s"
+            alt="Logo UNPAM"
+          />
+          <span class="navbar-title">Perpustakaan UNPAM</span>
+        </div>
+
+        <ul class="navbar-menu">
+          <li class="active"><a href="#">🏠 Home</a></li>
+          <li><a href="transaksi.html">📝 Transaksi</a></li>
+          <li><a href="daftar-transaksi.html">📄 Daftar Transaksi</a></li>
+          <li><a href="profil.html">👤 Profil</a></li>
+          <li><a href="#" onclick="logout()">🚪 Logout</a></li>
+        </ul>
+      </nav>
+    </header>
+
+    <!-- MAIN CONTENT -->
+    <main class="main-content">
+      <div class="dashboard-header">
+        <h1>Dashboard Perpustakaan</h1>
+        <p>Selamat datang di sistem pengelolaan perpustakaan</p>
+      </div>
+
+      <div class="welcome-box">
+        <h2>Selamat Datang di Aplikasi Perpustakaan</h2>
+
+        <h3>Langkah-langkah Menggunakan Aplikasi:</h3>
+        <ol>
+          <li>
+            <strong>Login:</strong> Masuk ke akun Anda melalui halaman Login
+          </li>
+          <li>
+            <strong>Beranda:</strong> Langkah-langkah Aplikasi
+          </li>
+          <li>
+            <strong>Transaksi:</strong> Tempat peminjaman dan pengembalian buku
+          </li>
+          <li>
+            <strong>Daftar Transaksi:</strong> Riwayat semua transaksi
+            peminjaman
+          </li>
+          <li>
+            <strong>Profil:</strong> Berisi informasi tentang aplikasi Perpustakaan UNPAM
+          </li>
+        </ol>
+
+        <h3>Fitur Aplikasi:</h3>
+        <ul>
+          <li>Pencatatan peminjaman buku</li>
+          <li>Pencatatan pengembalian buku</li>
+          <li>Riwayat transaksi lengkap</li>
+        </ul>
+      </div>
+    </main>
+
+    <footer class="footer">
+      <p>© 2025 Perpustakaan UNPAM</p>
+    </footer>
+
+    <script>
+      // Proteksi halaman
+      if (localStorage.getItem("isLoggedIn") !== "true") {
+        window.location.href = "login.html";
+      }
+
+      function logout() {
+        localStorage.removeItem("isLoggedIn");
+        window.location.href = "login.html";
+      }
+    </script>
+  </body>
+</html>
